@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `withAllUserTags()` with only blank names, such as `withAllUserTags('')` from an empty search field, returned every row since 1.2.0. It returns none again, as `withAnyUserTags('')` does. An empty list, `withAllUserTags([])`, still returns every row
+
 ## [1.4.2] - 2026-10-27
 
 ### Fixed

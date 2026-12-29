@@ -129,6 +129,27 @@ test('withAllUserTags matches names that differ only by case', function () {
     expect($results->pluck('id')->all())->toBe([$this->post1->id]);
 });
 
+test('withAllUserTags returns nothing when every name is blank', function (string|array $tags) {
+    $this->post1->attachUserTag('alpha', $this->user);
+
+    expect(Post::withAllUserTags($tags, $this->user)->count())->toBe(0);
+})->with([
+    'empty string' => '',
+    'blank names' => [['', '  ']],
+]);
+
+test('withAllUserTags skips a blank name next to a real one', function () {
+    $this->post1->attachUserTag('alpha', $this->user);
+
+    $results = Post::withAllUserTags(['alpha', ''], $this->user)->get();
+
+    expect($results->pluck('id')->all())->toBe([$this->post1->id]);
+});
+
+test('withAllUserTags returns every row for an empty list', function () {
+    expect(Post::withAllUserTags([], $this->user)->count())->toBe(3);
+});
+
 // UserTag instances
 
 test('withAnyUserTags accepts a tag instance', function () {

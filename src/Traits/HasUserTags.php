@@ -422,9 +422,16 @@ trait HasUserTags
         // Normalized once: the input is read twice below, and a generator can't be
         $tags = $this->normalizeUserTags($tags);
         $tagIds = $this->resolveTagIds($tags, $user);
+        $slugs = $this->resolveTagSlugs($tags);
+
+        // Only an empty list means "no filter": names that are all blank, such as an
+        // empty search field, match nothing, as in withAnyUserTags()
+        if ($slugs === [] && $tags !== []) {
+            return $query->whereRaw('0 = 1');
+        }
 
         // If any tag doesn't exist, no model can have "all" of them
-        if (count($tagIds) !== count($this->resolveTagSlugs($tags))) {
+        if (count($tagIds) !== count($slugs)) {
             return $query->whereRaw('0 = 1');
         }
 
