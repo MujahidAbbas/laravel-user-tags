@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-30
+
 ### Fixed
 
 - Renaming a tag to a name the user already has, ignoring case and extra whitespace, threw a raw `UniqueConstraintViolationException` since 1.2.0. It now throws `TagAlreadyExistsException`, and the tag keeps its old name. If you catch the database exception on renames, catch the new one too: two requests renaming at the same moment can still reach the unique index
@@ -108,7 +110,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Publishable migrations and config
 - `NoAuthenticatedUserException` for missing authentication context
 
-[Unreleased]: https://github.com/mujahidabbas/laravel-user-tags/compare/v1.4.2...HEAD
+[Unreleased]: https://github.com/mujahidabbas/laravel-user-tags/compare/v1.4.3...HEAD
+[1.4.3]: https://github.com/mujahidabbas/laravel-user-tags/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/mujahidabbas/laravel-user-tags/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/mujahidabbas/laravel-user-tags/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/mujahidabbas/laravel-user-tags/compare/v1.3.1...v1.4.0
