@@ -36,6 +36,7 @@
 - [x] Another user's tag ID from a request was a 500: the README now shows mapping `TagNotOwnedException` to a 404.
 - [x] Postgres: `enforces unique slug per user constraint` failed in the full suite only, because Postgres aborts the wrapping transaction after the expected error. The duplicate insert now runs in a savepoint, and a Postgres 18 CI job runs the suite (2026-10-26).
 - [x] MariaDB wasn't tested anywhere. A MariaDB 12.3 CI job now runs the suite on Laravel's `mariadb` driver, so the stub's `mariadb` branch runs; without the binary slug collation, four tests fail there (2026-10-26).
+- [x] Renaming a tag to a name the user already has threw a raw `UniqueConstraintViolationException` since 1.2.0. It now throws `TagAlreadyExistsException`. Merging the two tags instead was ruled out: it would delete a tag nobody asked to delete (2026-12-29).
 - [x] `withAllUserTags('')` returned every row since 1.2.0, so an empty search field matched everything. All-blank names now match nothing; an empty list still returns every row (2026-12-29).
 - Parked until someone asks (Mujahid, 2026-10-26):
   - `NoAuthenticatedUserException::render()` always returns 401 JSON, even for web requests. Only HTTP requests render it, it is still logged, and it fires only on a code bug, so the gain would be an error page instead of a JSON 401.
