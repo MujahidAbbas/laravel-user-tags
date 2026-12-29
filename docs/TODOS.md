@@ -13,6 +13,7 @@
 - [x] Released v1.4.1 on 2026-10-26: PR #20 rebase-merged, tag and GitHub Release published, Packagist lists it at `9dffbd6`. The test app runs it: 33 use-case tests pass on SQLite, MySQL and Postgres. The new one, a typed name plus another user's picked tag ID, fails on 1.4.0.
 - [x] Version: 1.4.2, a patch: retrying attach's and sync's transaction once on a unique violation changes no API or migration; attach's new transaction only moves when after-commit listeners fire (Mujahid, 2026-10-27).
 - [x] Released v1.4.2 on 2026-10-27: PR #23 rebase-merged, tag and GitHub Release published, Packagist lists it at `90094f3`. The test app runs it: 36 use-case tests pass on MySQL and Postgres; SQLite skips the 2 double-submit tests, which need a second connection. The 3 new ones fail on 1.4.1: the picked tag deleted meanwhile on all three databases, the existing-tag double submit on MySQL and Postgres, the new-tag double submit on MySQL.
+- [x] Version: 1.4.3, a patch: both changes fix 1.2.0 regressions, with no signature or migration change. `TagAlreadyExistsException` is a new class, but it only replaces a raw database error on renames (2026-12-30).
 
 ## Features (the package is not on current-priorities)
 - [x] Read-side features, built 2026-10-26 on branch `read-side-features`: `userTagsFor()`, `UserTag::forUser()` and `containing()`, the `OwnsUserTags` trait (`ownedUserTags()`, not `userTags()`, to avoid a trait collision), and query scopes that accept `UserTag` instances. Design choices are in each commit message.
