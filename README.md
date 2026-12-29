@@ -255,6 +255,8 @@ $posts = Post::withAnyUserTags(['important'], $user)->get();
 $posts = Post::withAllUserTags([$tag, 'urgent'])->get();
 ```
 
+`withAllUserTags([])` returns every row, because an empty list asks for nothing. Names that are all blank, such as `withAllUserTags('')`, return none.
+
 **Note:** Query scopes respect user isolation - User A's scope queries only consider User A's tags.
 
 ### Listing and Searching a User's Tags
