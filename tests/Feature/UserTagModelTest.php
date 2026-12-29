@@ -2,6 +2,7 @@
 
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
+use MujahidAbbas\LaravelUserTags\Exceptions\TagAlreadyExistsException;
 use MujahidAbbas\LaravelUserTags\Models\UserTag;
 use MujahidAbbas\LaravelUserTags\Tests\Fixtures\Post;
 use MujahidAbbas\LaravelUserTags\Tests\Fixtures\User;
@@ -126,4 +127,29 @@ test('renaming with an explicit slug keeps that slug', function () {
     $tag->update(['name' => 'After', 'slug' => 'custom']);
 
     expect($tag->fresh()->slug)->toBe('custom');
+});
+
+test('renaming a tag to a name the user already has throws and changes nothing', function (string $name) {
+    UserTag::create(['user_id' => $this->user->id, 'name' => 'Work']);
+    $tag = UserTag::create(['user_id' => $this->user->id, 'name' => 'Office']);
+
+    expect(fn () => $tag->update(['name' => $name]))->toThrow(TagAlreadyExistsException::class);
+    expect($tag->fresh()->only(['name', 'slug']))->toBe(['name' => 'Office', 'slug' => 'office']);
+})->with(['Work', ' work ']);
+
+test('a tag can take a name that only another user has', function () {
+    UserTag::create(['user_id' => User::factory()->create()->id, 'name' => 'Work']);
+    $tag = UserTag::create(['user_id' => $this->user->id, 'name' => 'Office']);
+
+    $tag->update(['name' => 'Work']);
+
+    expect($tag->fresh()->slug)->toBe('work');
+});
+
+test('a tag can change the case of its own name', function () {
+    $tag = UserTag::create(['user_id' => $this->user->id, 'name' => 'work']);
+
+    $tag->update(['name' => 'Work']);
+
+    expect($tag->fresh()->only(['name', 'slug']))->toBe(['name' => 'Work', 'slug' => 'work']);
 });

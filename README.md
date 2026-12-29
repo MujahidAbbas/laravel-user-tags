@@ -188,6 +188,20 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 })
 ```
 
+### Renaming Tags
+
+Renaming a tag updates what it matches. A user can't have two tags with the same name, so taking a name they already use throws a `TagAlreadyExistsException` and leaves the tag as it was:
+
+```php
+use MujahidAbbas\LaravelUserTags\Exceptions\TagAlreadyExistsException;
+
+try {
+    $tag->update(['name' => $request->input('name')]);
+} catch (TagAlreadyExistsException $e) {
+    return back()->withErrors(['name' => $e->getMessage()]);
+}
+```
+
 ### Deleting Tagged Models
 
 Deleting a model removes its tag attachments; the tags themselves stay. Models using `SoftDeletes` keep their attachments until they are force deleted, so a restore brings the tags back.

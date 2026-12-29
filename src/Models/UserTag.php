@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use MujahidAbbas\LaravelUserTags\Exceptions\TagAlreadyExistsException;
 
 /**
  * @property int $id
@@ -57,7 +58,26 @@ class UserTag extends Model
             if (empty($tag->slug) || ($tag->isDirty('name') && ! $tag->isDirty('slug'))) {
                 $tag->slug = static::slugFromName($tag->name);
             }
+
+            // Creating is left to the unique index: firstOrCreate() needs its exception
+            if ($tag->exists && $tag->isDirty('slug') && $tag->slugIsTaken()) {
+                throw new TagAlreadyExistsException;
+            }
         });
+    }
+
+    /**
+     * Determine whether another of the user's tags already has this tag's slug.
+     *
+     * Ignores global scopes, as the unique index does.
+     */
+    protected function slugIsTaken(): bool
+    {
+        return $this->newQueryWithoutScopes()
+            ->where('user_id', $this->user_id)
+            ->where('slug', $this->slug)
+            ->whereKeyNot($this->getKey())
+            ->exists();
     }
 
     /**

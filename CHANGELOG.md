@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Renaming a tag to a name the user already has, ignoring case and extra whitespace, threw a raw `UniqueConstraintViolationException` since 1.2.0. It now throws `TagAlreadyExistsException`, and the tag keeps its old name. If you catch the database exception on renames, catch the new one too: two requests renaming at the same moment can still reach the unique index
 - `withAllUserTags()` with only blank names, such as `withAllUserTags('')` from an empty search field, returned every row since 1.2.0. It returns none again, as `withAnyUserTags('')` does. An empty list, `withAllUserTags([])`, still returns every row
 
 ## [1.4.2] - 2026-10-27
